@@ -1,0 +1,16 @@
+{
+  "name": "2026-ba-slidev-sdd",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Structured Specification Design for BAs — 2-hour Slidev workshop",
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build",
+    "export": "slidev export --per-slide"
+  },
+  "devDependencies": {
+    "@slidev/cli": "^52.15.2",
+    "@slidev/theme-default": "^0.25.0",
+    "playwright-chromium": "^1.52.0"
+  }
+}

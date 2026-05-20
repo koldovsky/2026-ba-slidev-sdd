@@ -1,0 +1,12 @@
+node_modules
+dist
+.nuxt
+.output
+.vercel
+.DS_Store
+*.local
+slidev-exported.pdf
+slidev-exported.pptx
+slidev-exported.png
+.nul
+nul

@@ -1,0 +1,64 @@
+:root {
+  --sdd-primary: #1e5f74;
+  --sdd-accent: #e9a319;
+  --sdd-muted: #64748b;
+  --sdd-surface: #f8fafc;
+  --sdd-border: #e2e8f0;
+}
+
+.slidev-layout {
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+html:not(.print) .slidev-layout {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.02em;
+}
+
+.sdd-tag {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--sdd-primary) 12%, white);
+  color: var(--sdd-primary);
+}
+
+.sdd-card {
+  border: 1px solid var(--sdd-border);
+  border-radius: 0.75rem;
+  padding: 1rem 1.15rem;
+  background: white;
+}
+
+.sdd-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.sdd-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--sdd-accent) 18%, white);
+  color: #92400e;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.slidev-layout.cover h1 {
+  font-size: 2.4rem;
+  line-height: 1.15;
+}
+
+.slidev-layout.cover p {
+  opacity: 0.92;
+}
