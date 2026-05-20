@@ -2,12 +2,17 @@
 
 ## Project purpose
 
-Slidev presentation + facilitator materials for **Structured Specification Design for BAs** (2-hour workshop).
+Slidev presentation + facilitator materials for **Spec-Driven Development for BAs** (2-hour workshop). The deck is built around a live walkthrough of a real SDD project: Weather Explorer (DOU Day 2026, `c:/Projects/dou/2026-dou-day-workshop-project/`).
 
 ## Key paths
 
-- `slides.md` — main deck (~40 slides)
-- `workshop/` — facilitator guide, exercises (01–04), templates, AI prompts
+- `slides.md` — main deck (~62 slides, 7 parts: Why · Discipline · Frameworks · Walkthrough · BA superpowers · Limits · Wrap)
+- `workshop/README.md` — 120-min facilitator run sheet
+- `workshop/walkthrough-script.md` — Part 4 tour of the reference project (16 stops, file paths + speaker prompts)
+- `workshop/participant-followalong.md` — tab-order guide for the room during Part 4
+- `workshop/pair-activity-proposal.md` — Part 5 worksheet (15-min `proposal.md` for `daylight-progress`)
+- `workshop/reflection-prompts.md` — checkpoint prompts (Parts 4, 5, 7)
+- `workshop/legacy/` — previous workshop format (vague-pause scenario, four exercises) preserved for reference
 - `style.css` — workshop visual system (PDF-safe overflow scoping)
 - `setup/mermaid.ts` — diagram theme
 

@@ -2,7 +2,7 @@
   "name": "2026-ba-slidev-sdd",
   "version": "1.0.0",
   "private": true,
-  "description": "Structured Specification Design for BAs — 2-hour Slidev workshop",
+  "description": "Spec-Driven Development for BAs — 2-hour Slidev workshop",
   "scripts": {
     "dev": "slidev --open",
     "build": "slidev build",

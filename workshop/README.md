@@ -1,45 +1,54 @@
-# Facilitator Guide — SDD for BAs (2 hours)
+# Facilitator Guide — Spec-Driven Development for BAs (2 hours)
 
-Structured Specification Design workshop using Slidev. Target audience: business analysts, product owners, and hybrid BA/PM roles working with engineering and AI-assisted tools.
+A 2-hour, hands-on workshop for business analysts and product owners. The
+deliverable is a **shared mental model**, a **side-by-side framework
+comparison**, and **one drafted `proposal.md`** the room can drop into a real
+backlog Monday.
+
+The session is built around a **live walkthrough** of a real Spec-Driven
+Development project — Weather Explorer (DOU Day 2026), at
+[weather-explorer-lemon.vercel.app](https://weather-explorer-lemon.vercel.app).
+Participants follow along in the repo while the facilitator opens artifacts on
+screen.
 
 ## Prerequisites
 
-- Node.js 18+ and npm
-- Optional: Cursor, ChatGPT, or Copilot for Exercises 1, 3, 4
-- Participants: clone repo or ZIP of `workshop/` folder
+- Node.js 18+ and npm (facilitator runs `npm run dev`)
+- Browser with the live app open
+- Optional: `git clone` of the reference project so participants can navigate locally:
+  - `git clone https://github.com/koldovsky/weather-explorer.git`
+- Optional: Cursor / Claude Code / Copilot for the pair activity (paper works too)
 
 ## Room setup
 
 | Item | Notes |
 |------|-------|
-| Projector | `npm run dev` from repo root; presenter mode (`p`) |
-| Materials | Share `workshop/exercises/` before Exercise 1 |
-| Grouping | Tables of 3–4 for Exercise 1; pairs for 2 & 4 |
-| Timer | Visible countdown: 25 / 12 / 13 / 10 min |
+| Projector | `npm run dev` from `c:/Projects/ssa/2026-ba-slidev-sdd`; presenter mode (`p`) |
+| Tour material | `workshop/walkthrough-script.md` (facilitator) and `workshop/participant-followalong.md` (room) |
+| Pair activity | `workshop/pair-activity-proposal.md` — print one per pair, or share digitally |
+| Grouping | Pairs at fixed seats; no break-out groups required |
+| Timer | Visible countdown for: 3, 5, 15, 40 minutes |
 
 ---
 
-## 120-minute run sheet (copy-paste script)
+## 120-minute run sheet
 
-| Min | Block | Slides | Facilitator says / does |
-|-----|-------|--------|-------------------------|
-| 0–3 | Welcome | Title → Welcome | *"Goal: stronger BA work through structure — not longer documents. Poll: who used AI on requirements last month?"* |
-| 3–8 | Goals + agenda | Session goals → Agenda | Point to `workshop/` folder path. Confirm everyone can open files. |
-| 8–12 | Positioning | Positioning slide | *"We compare three packagings — you keep judgment. AI proposes; you dispose."* |
-| 12–22 | SDD + benefits | Part 1 | Walk decomposition diagram. Ask for one unstructured failure story. |
-| 22–32 | Unstructured fails | Failure modes + cost grid | *"Where did AI invent policy for you?"* |
-| 32–48 | Framework compare | Part 2 + table | 5 min Q&A. No winner declared. |
-| 48–58 | Artifacts + example | Part 3 | Read vague pause email — do not answer gaps. |
-| 58–63 | MVP / PoC theory | Part 3b | *"Handoff ≠ exit. BAs define slice + signals."* |
-| 63–88 | **Exercise 1** | Ex 1 + prompts | See below — **paste prompts at min 65** |
-| 88–93 | Debrief Ex 1 | Debrief slide | 2 groups × 60 sec |
-| 93–98 | **Break** | Break (5 min) | *"Skim sample-vague-request if you missed it."* |
-| 98–110 | **Exercise 2** | Ex 2 + MVP fields | Walk §10 on template 60s, then timer |
-| 110–123 | **Exercise 3** | Ex 3 + guardrail | Demo guardrail paste — **structured spec only** |
-| 123–133 | **Exercise 4** | Ex 4 + checklist | Pairs; debrief one OUT item |
-| 133–120 | Wrap | Takeaways → Thank you | Round-robin: one Monday change |
+| Min | Block | Slides | Facilitator does |
+|-----|-------|--------|------------------|
+| 0–5 | Cover · Welcome · What you leave with | 1–3 | Open with the thesis slide. *"AI made writing code cheap. It did not make knowing what code to write cheap."* Confirm everyone has the workshop folder open. |
+| 5–20 | **Part 1** · Why specs, why now | 4–11 | Read the prose-vs-contract slide aloud — three interpretations. Walk the timeline. Note the 2025-26 launch wave. |
+| 20–35 | **Part 2** · SDD as a discipline | 12–18 | Eight artifacts grid. Decomposition mermaid. Preview the traceability row from the reference project — *"we will see this exact row in Part 4."* |
+| 35–55 | **Part 3** · Three frameworks | 19–28 | Side-by-sides; do not declare a winner. End on the hybrid pattern — most mature teams pick by phase, not loyalty. |
+| 55–95 | **Part 4** · Live walkthrough | 29–44 | Open `workshop/walkthrough-script.md` in your other monitor. Stop at every artifact for 60–90 seconds. Read the proposal/design/spec snippets aloud. End with the `bottom-jokes` proof-blocked anti-pattern. |
+| 95–98 | Reflection · trace one requirement | 45 | 3 minutes individual. Capture 2–3 ambiguities on the flip chart. |
+| 98–103 | **Break** | 46 | 5 minutes hard cut. |
+| 103–118 | **Part 5** · Pair activity | 47–53 | 15 minutes pair work on `workshop/pair-activity-proposal.md`. Walk the room. Round-robin debrief at the end. |
+| 118–125 | **Part 6** · Limits and anti-patterns | 54–58 | Run quickly — a corrective lap, not new content. |
+| 125–130 | **Part 7** · Wrap-up | 59–61 | Round-robin: one Monday change. Close on the thesis. |
 
-*Note: table ends at 133 min wall clock if all blocks run long — trim framework Q&A or Ex 1 by 5 min to land at 120.*
+> **If running long:** trim Part 6 first (anti-patterns are short cards),
+> then trim the framework comparison Q&A in Part 3. Always preserve full Part 4
+> walkthrough and the pair activity — they carry the workshop.
 
 ---
 
@@ -48,88 +57,130 @@ Structured Specification Design workshop using Slidev. Target audience: business
 ### Opening (min 0)
 
 ```text
-Today we compare how structure surfaces gaps in three SDD styles. You'll leave with templates and prompts you can paste Monday. Open workshop/exercises/ — we'll use the subscription pause scenario unless you brought your own vague ask.
+Today we look at one specific shift in our craft. AI agents made writing code
+cheap. They did not make knowing what code to write cheap. That second gap is
+where Business Analysts win, and three new frameworks built since April 2025
+are the first toolset that respects that. We will compare them through a real
+project. You leave with a comparison lens, a project tour, and one drafted
+proposal.
 ```
 
-### Before Exercise 1 (min 63)
+### Before Part 4 walkthrough (min 55)
 
 ```text
-Next 25 minutes in groups of 3–4. Open 01-triple-rewrite-brief.md. Read sample-vague-request.md — do not invent billing rules yet. Optional: run the ambiguity scan prompt from the slide. Fill all three templates through scope, two rules, three open questions. Star where each format first hurt.
+Open workshop/participant-followalong.md. We will tour one capability end to
+end — a header live clock — across nine artifacts. You do not need to type code.
+You read along. Star anything that surprises you. The reflection prompt at the
+end will ask for one ambiguity you wish had been clearer.
 ```
 
-### Before Exercise 2 (min 98)
+### Before reflection (min 95)
 
 ```text
-12 minutes. Copy ba-refinement-template.md. Complete section 10 MVP/PoC for your pause spec. Add two domain sections your squad actually needs. Write one sentence per section for "good enough for refinement."
+Three minutes solo. Pick one element of the live app — a button, a chart, the
+search box. Open the PRD, the spec, the matrix, and the QA recording. Find your
+element in each one. Be ready to share one ambiguity that should have been
+clearer in the spec. Was it the BA's job to catch it earlier?
 ```
 
-### Before Exercise 3 (min 110)
+### Before pair activity (min 103)
 
 ```text
-13 minutes solo. Paste the guardrail block from ai-prompts.md, then your structured spec — not the vague email. Run A, B, C. Mark grounded vs invented. Add one line to your spec to kill the worst invention.
+Fifteen minutes in pairs. Open workshop/pair-activity-proposal.md. The toy
+capability is a daylight progress bar — same shape as the clock we just toured.
+Fill the proposal: Why, What Changes, Capabilities, Impact, Open Questions. You
+will not write code. You will draft a real artifact. Treat ambiguity as the
+deliverable.
 ```
 
-### Before Exercise 4 (min 123)
+### Closing (min 125)
 
 ```text
-10 minutes. Open mvp-poc-slice-template.md and 04-mvp-poc-brief.md. Define a 2-week slice: hypothesis, three ins, three outs, PoC vs MVP, two success signals with different PoC and production thresholds. Link two parent RULE or OUT IDs.
-```
-
-### Closing (min 133)
-
-```text
-One thing you'll change Monday: a template section, a guardrail phrase, or a slice checklist. Materials stay in the repo — export PDF with npm run export.
+One thing you change Monday. A template you adopt, a guardrail line you add, a
+proposal habit you start. The materials stay in the repo. Export the PDF with
+npm run export. Thank you.
 ```
 
 ---
 
-## Exercise facilitation notes
+## Walkthrough facilitation notes (Part 4 · 40 minutes)
 
-### Exercise 1 — Triple rewrite (25 min)
+The walkthrough is the centerpiece. Pace yourself — 9 artifacts in 40 minutes
+is roughly 4 minutes per stop, but the proposal/design/spec stops deserve more.
 
-**Goal:** Feel how structure surfaces gaps at different speeds.
+| Stop | Slide | Time | Open |
+|------|-------|------|------|
+| Meet the project | 30 | 2 min | live app + repo home |
+| 9-phase mermaid | 31 | 1 min | (slide only) |
+| AGENTS.md | 32 | 2 min | `c:/Projects/dou/2026-dou-day-workshop-project/AGENTS.md` |
+| PRD | 33 | 3 min | `docs/prd.md` — read FR-CLOCK-01 |
+| DESIGN.md + ADRs | 34 | 2 min | `docs/adr/0001-design-system-from-getdesign-md.md` |
+| MVP plan | 35 | 2 min | `docs/mvp-capability-plan.md` mermaid |
+| Change folder | 36 | 1 min | `openspec/changes/add-top-clock-2026-05-15/` |
+| `proposal.md` | 37 | 4 min | open the file; read aloud |
+| `design.md` | 38 | 4 min | highlight Non-Goals + Risks |
+| `tasks.md` | 39 | 2 min | show checkbox structure |
+| Spec delta ADDED | 40 | 4 min | `specs/top-clock/spec.md` |
+| Spec delta MODIFIED | 41 | 3 min | `specs/shell/spec.md` |
+| Validation gate | 42 | 1 min | run `npx @fission-ai/openspec validate --all --strict` if time |
+| Traceability row | 43 | 2 min | `docs/qa/traceability-matrix.md` row for FR-CLOCK-01 |
+| QA proof | 44 | 2 min | `docs/qa/recordings/top-clock.md` + play 5s of `.webm` |
+| Anti-pattern | 45 | 2 min | `docs/qa/recordings/bottom-jokes.md` (proof-blocked) |
 
-| Phase | Min | Action |
-|-------|-----|--------|
-| Read aloud | 5 | `sample-vague-request.md` |
-| Work | 15 | Three templates or copy-paste kickoffs |
-| Debrief | 5 | Slide prompts — map formats on 2×2 |
-
-**Paste when (min 65):** display slide "Exercise 1 — copy-paste prompts"; tell groups to copy from `01-triple-rewrite-brief.md`.
-
-**Common gaps:** billing during pause, enterprise exclusions, max duration, support override, Sales promise wording.
-
-### Exercise 2 — BA template (12 min)
-
-**Goal:** Reusable squad artifact with MVP/PoC fields.
-
-- Screen-share §10 for 60s before timer
-- Domain examples: healthcare consent, fintech KYC, B2B seat licensing
-
-### Exercise 3 — AI expansion (13 min)
-
-**Goal:** Grounded vs invented output.
-
-- **Require** structured spec — run vague-only compare only if time
-- Prompts: `ai-prompts.md` A, B, C (+ optional D after fix)
-
-### Exercise 4 — MVP / PoC slice (10 min)
-
-**Goal:** Time-boxed slice from structured spec.
-
-- Template: `templates/mvp-poc-slice-template.md`
-- Prompts E & F in `ai-prompts.md`
-- Debrief: scope creep item Sales will resist
+Full file paths and speaker prompts live in `workshop/walkthrough-script.md`.
 
 ---
 
-## Sample business request
+## Pair activity notes (Part 5 · 15 minutes)
 
-`exercises/sample-vague-request.md` — subscription pause (intentionally underspecified).
+Toy capability: **`daylight-progress`** — a thin progress bar in the header
+showing how much of today's daylight has elapsed (between sunrise and sunset).
 
-## Worked example
+Why this capability:
 
-`examples/worked-triple-rewrite.md` — facilitator reference; optional homework.
+- Same shape as the `top-clock` change participants just toured
+- New ambiguity: data source, night-time behavior, hydration
+- Touches `shell` capability (modified) and adds a new capability (`daylight-progress`)
+
+**Walk the room.** Common pair patterns:
+
+| Pattern | Coaching cue |
+|---------|--------------|
+| Writing code in proposal | *"Where would `setInterval` go in the file map? Not here."* |
+| Skipping Open Questions | *"Name three things you cannot answer without the product owner."* |
+| Vague Why | *"Read your Why aloud — would the VP of CS sign off?"* |
+| Forgetting Modified Capabilities | *"Where does the bar live? Whose territory does it touch?"* |
+
+**Debrief (round-robin):** each pair shares **one ambiguity** caught **and**
+**one open question**. Capture on flip chart — these become the seed of a Q-##
+list.
+
+---
+
+## Reference project paths
+
+The DOU Day 2026 Weather Explorer reference project is at
+`c:/Projects/dou/2026-dou-day-workshop-project/` (or
+[github.com/koldovsky/weather-explorer](https://github.com/koldovsky/weather-explorer)).
+
+Key files for the walkthrough:
+
+| File | Purpose |
+|------|---------|
+| `AGENTS.md` | Agent contract — handoff protocol, DoD, gates |
+| `docs/prd.md` | Stable IDs for FR / NFR / TC / BC |
+| `docs/mvp-capability-plan.md` | Capability dependency graph |
+| `docs/adr/0001-design-system-from-getdesign-md.md` | ADR example |
+| `openspec/changes/add-top-clock-2026-05-15/proposal.md` | Walkthrough proposal |
+| `openspec/changes/add-top-clock-2026-05-15/design.md` | Walkthrough design |
+| `openspec/changes/add-top-clock-2026-05-15/tasks.md` | Walkthrough tasks |
+| `openspec/changes/add-top-clock-2026-05-15/specs/top-clock/spec.md` | ADDED spec delta |
+| `openspec/changes/add-top-clock-2026-05-15/specs/shell/spec.md` | MODIFIED spec delta |
+| `docs/qa/traceability-matrix.md` | Trace row for FR-CLOCK-01 |
+| `docs/qa/recordings/top-clock.md` + `.webm` | Real behavior proof |
+| `docs/qa/recordings/bottom-jokes.md` | Proof-blocked anti-pattern |
+
+---
 
 ## Exporting slides
 
@@ -139,7 +190,8 @@ npm install
 npm run export
 ```
 
-Output: `sdd-ba-workshop.pdf` (via `--per-slide`). See `.cursor/skills/slidev-pdf-export/SKILL.md`.
+Output: `sdd-ba-workshop.pdf` via `--per-slide`. See
+`.cursor/skills/slidev-pdf-export/SKILL.md` for known issues.
 
 ## Troubleshooting
 
@@ -148,10 +200,18 @@ Output: `sdd-ba-workshop.pdf` (via `--per-slide`). See `.cursor/skills/slidev-pd
 | Port in use | `npx slidev --port 3031` |
 | PDF black margins | Use `npm run export` (not bare `slidev export`) |
 | Mermaid missing | Reinstall deps; check `setup/mermaid.ts` |
-| Prompt box clipped in PDF | Per-slide `zoom:` on dense slides (already on some) |
+| Prompt box clipped | Per-slide `zoom:` already on dense slides |
+| Live app down | Use the GitHub repo as fallback; everything is reproducible from files |
 
 ## Customization
 
-- Swap sample request for org scenario
-- Extend Exercise 1 to 30 min for groups > 6
-- Add in-house fourth column to framework table in `slides.md`
+- Swap reference project for your own SDD repo (update `walkthrough-script.md` paths)
+- Replace toy capability in `pair-activity-proposal.md` with one from your domain
+- Extend Part 6 to 15 minutes if your audience is post-Agile-fatigue
+- Add a fourth framework column to the comparison slides if your org uses Kiro/Intent/Auto
+
+## Legacy materials
+
+The previous workshop (vague-pause scenario, four-exercise format) lives in
+`workshop/legacy/`. It is preserved for reference but not used in the current
+deck.

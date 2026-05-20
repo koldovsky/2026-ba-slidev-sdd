@@ -86,17 +86,27 @@ Each exercise intro slide should have:
 | File | Role |
 |------|------|
 | `slides.md` | Presenter deck |
-| `workshop/README.md` | Facilitator timing |
-| `workshop/exercises/` | Participant handouts |
-| `workshop/templates/` | Reusable BA artifacts |
-| `workshop/ai-prompts.md` | Exercise 3 prompts |
+| `workshop/README.md` | Facilitator run sheet |
+| `workshop/walkthrough-script.md` | Part 4 reference-project tour, facilitator-only |
+| `workshop/participant-followalong.md` | Tab-order guide for the room |
+| `workshop/pair-activity-proposal.md` | Part 5 worksheet |
+| `workshop/reflection-prompts.md` | Checkpoint prompts |
+| `workshop/legacy/` | Previous (vague-pause) workshop, kept for reference |
 
-When adding slides, update facilitator timing in `workshop/README.md` if block durations change.
+When adding slides, update timing in `workshop/README.md` if block durations change.
 
-## Adding a new exercise block
+## Current deck shape (post-2026-05 rewrite)
 
-1. Section divider slide
-2. Instructions + timer
-3. Optional: sample output / debrief slide
-4. Create matching brief in `workshop/exercises/`
-5. Link from `workshop/README.md` run sheet
+- 7 parts: Why · Discipline · Frameworks · **Live walkthrough** · BA superpowers · Limits · Wrap
+- ~62 slides
+- Centerpiece is Part 4 — a 40-minute guided tour of a real SDD project (Weather Explorer, OpenSpec-based)
+- The "exercise" portion is the walkthrough plus a 15-minute pair activity drafting one `proposal.md`
+- Reference project lives at `c:/Projects/dou/2026-dou-day-workshop-project/`
+
+## Adding a new section
+
+1. Section divider slide (`layout: section`)
+2. 3–6 content slides (`.sdd-card` grids + tables preferred over walls of text)
+3. If hands-on: timer (`.sdd-timer`) + facilitation cues in HTML comments
+4. Update `workshop/README.md` 120-minute run sheet
+5. If touring a new artifact: add a stop to `workshop/walkthrough-script.md`

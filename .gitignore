@@ -10,3 +10,8 @@ slidev-exported.pptx
 slidev-exported.png
 .nul
 nul
+
+# Agent-side skills and lock — not project content
+.agents/
+skills-lock.json
+
