@@ -71,6 +71,39 @@ Output format:
 
 ---
 
+## Prompt E — PoC / MVP slice from structured spec (Exercise 4)
+
+```text
+From the structured spec above, propose a 2-week PoC OR MVP slice.
+
+Requirements:
+1. One falsifiable hypothesis (H-01) with audience and outcome.
+2. Smallest testable slice: 3 IN-SLICE, 3 OUT-SLICE — each OUT cites why deferred.
+3. Declare PoC vs MVP with 2-sentence justification.
+4. Two success signals (SIG-P-01, SIG-P-02) with different PoC vs production thresholds.
+5. Three kickoff-blocking questions (Q-P-01..03) referencing parent spec IDs.
+
+Output format: markdown tables matching mvp-poc-slice-template.md sections 1–6.
+Label Grounded / Inferred / Invented on every row.
+```
+
+---
+
+## Prompt F — Slice scope challenge (engineering lens)
+
+```text
+Review this PoC/MVP slice as a skeptical tech lead. Do not add features.
+
+1. Two scope-creep risks with slice IDs
+2. One manual/fake step appropriate for 2 weeks
+3. One success signal that needs a shorter proxy metric
+
+SLICE:
+{{POC_SLICE}}
+```
+
+---
+
 ## Prompt D — Optional diff (before/after spec fix)
 
 After you add a line to fix an invention, run:

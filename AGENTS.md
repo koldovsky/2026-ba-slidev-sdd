@@ -6,8 +6,8 @@ Slidev presentation + facilitator materials for **Structured Specification Desig
 
 ## Key paths
 
-- `slides.md` — main deck (~35 slides)
-- `workshop/` — facilitator guide, exercises, templates, AI prompts
+- `slides.md` — main deck (~40 slides)
+- `workshop/` — facilitator guide, exercises (01–04), templates, AI prompts
 - `style.css` — workshop visual system (PDF-safe overflow scoping)
 - `setup/mermaid.ts` — diagram theme
 

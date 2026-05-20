@@ -58,3 +58,20 @@ Partial answers for debrief — not definitive policy. Real teams would validate
 | AI prompt grounding | ★ | ★★★ | ★★★ |
 
 **Suggested squad pattern:** BMAD/OpenSpec modules for discovery → Spec Kit-shaped handoff doc for eng-led GitHub delivery.
+
+---
+
+## D. PoC slice excerpt (Exercise 4 reference)
+
+| Field | Draft |
+|-------|-------|
+| **Type** | PoC (learn billing + eligibility rules) |
+| **Hypothesis H-01** | Self-serve pause for B2C monthly plans can complete without support ticket in >90% of eligible attempts |
+| **IN-P-01** | Pause/resume UI for direct B2C monthly | 
+| **IN-P-02** | Billing state = PAUSED per RULE-01/02 | 
+| **OUT-P-01** | Enterprise SSO accounts | 
+| **OUT-P-02** | Auto-resume payment retry logic | 
+| **SIG-P-01 PoC** | 20 internal test accounts complete pause/resume | 
+| **SIG-P-01 Production** | 90% eligible self-serve success (30d post-launch) | 
+
+★ **Teaching point:** PoC threshold is achievable in 2 weeks; production threshold stays in parent spec.

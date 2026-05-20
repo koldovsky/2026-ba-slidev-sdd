@@ -116,6 +116,33 @@ Copy this file per feature/epic. Keep IDs stable across Jira/ADO/wiki links.
 
 ---
 
+## 10. MVP / PoC planning (optional — before full build)
+
+Use when the squad needs a **validated slice** before committing to full delivery. Detail in `mvp-poc-slice-template.md`.
+
+| Field | Value |
+|-------|-------|
+| Slice type | PoC / MVP / Spike |
+| Hypothesis (1 sentence) | |
+| Smallest testable slice | |
+| Target window | e.g. 2 weeks |
+
+### Scope for slice only
+
+| ID | In slice | Deferred to full feature |
+|----|----------|--------------------------|
+| SLICE-01 | | |
+
+### Success signals — PoC vs production
+
+| ID | Signal | PoC threshold | Production threshold |
+|----|--------|---------------|----------------------|
+| SIG-01 | | | |
+
+**Good enough for refinement:** PoC/MVP slice has **explicit OUT** rows; hypothesis is falsifiable; production commitments (if any) named in SIG column.
+
+---
+
 ## Domain extensions (customize in Exercise 2)
 
 ### Compliance / privacy

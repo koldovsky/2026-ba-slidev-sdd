@@ -62,13 +62,15 @@ layoutClass: gap-8
 
 | Block | Time | Focus |
 |-------|------|-------|
-| Why SDD for BAs | 25 min | Concepts + failure modes |
-| Framework comparison | 25 min | Spec Kit · OpenSpec · BMAD |
-| Structured artifacts | 20 min | From vague ask → spec |
-| **Exercise 1** | 25 min | Triple rewrite |
-| Break | 10 min | |
-| **Exercise 2** | 15 min | BA refinement template |
-| **Exercise 3** | 15 min | AI expansion |
+| Why SDD for BAs | 20 min | Concepts + failure modes |
+| Framework comparison | 20 min | Spec Kit · OpenSpec · BMAD |
+| Structured artifacts | 15 min | Eight artifacts + example |
+| MVP & PoC with specs | 5 min | BA beyond handoff |
+| **Exercise 1** | 25 min | Triple rewrite + prompts |
+| Break | 5 min | |
+| **Exercise 2** | 12 min | BA template + MVP fields |
+| **Exercise 3** | 13 min | AI expansion |
+| **Exercise 4** | 10 min | PoC / MVP slice |
 | Wrap-up | 5 min | Takeaways |
 
 ::right::
@@ -78,7 +80,8 @@ layoutClass: gap-8
 - A **comparison lens** for three SDD frameworks
 - A **BA-ready refinement template**
 - **Facilitator + participant** exercise packs
-- **AI prompts** for acceptance criteria & edge cases
+- **AI prompts** for AC, edge cases, PoC slices
+- **MVP/PoC slice template** for time-boxed validation
 
 <div class="sdd-timer mt-6">Total: 120 min</div>
 
@@ -140,6 +143,46 @@ layout: section
 layout: default
 ---
 
+# Positioning — what this workshop is
+
+<div class="grid grid-cols-2 gap-4 text-sm">
+
+<div class="sdd-card">
+
+### We teach
+- **Comparison** of three SDD packaging styles
+- **BA-owned** structure: rules, scope, trace IDs
+- **Copy-paste** prompts for grounded AI use
+- **PoC/MVP slicing** from structured specs
+
+</div>
+
+<div class="sdd-card">
+
+### We do not teach
+- Picking a single "winning" framework
+- Replacing conversation with templates
+- Letting AI invent policy
+- Handing off and walking away
+
+</div>
+
+</div>
+
+<div class="mt-4 text-sm opacity-85">
+
+**You stay accountable** for decisions — structure and AI **accelerate** clarity.
+
+</div>
+
+<!--
+Set tone: practitioners leave with artifacts, not buzzwords.
+-->
+
+---
+layout: default
+---
+
 # SDD in BA context
 
 **Spec-Driven Design / Development** for BAs means:
@@ -157,6 +200,27 @@ Not "write for developers only" — **write for decision quality** across produc
 
 <!--
 Contrast with traditional BRD: one long document vs modular living spec.
+-->
+
+---
+layout: default
+---
+
+# Benefits of structured specs (BA outcomes)
+
+| Benefit | What changes for BAs |
+|---------|----------------------|
+| **Earlier ambiguity** | Open questions visible before sprint commitment |
+| **Cleaner backlog** | Stories cite RULE / OUT / AC IDs |
+| **Safer AI use** | Models elaborate inside scope, not fiction |
+| **Faster impact analysis** | Change diffs rules & scope, not 80-page reread |
+| **Credible PoC/MVP** | Slice inherits traceability from parent spec |
+| **Stakeholder trust** | Acceptance signals are demo-able, not vague "done" |
+
+<div class="sdd-tag mt-4">Decision quality ↑ — not document length ↑</div>
+
+<!--
+Ask: which benefit would help your squad next sprint?
 -->
 
 ---
@@ -618,13 +682,78 @@ Good specs are **decision tools**, not compliance wallpaper.
 -->
 
 ---
+layout: section
+---
+
+# Part 3b
+## BA beyond handoff — MVP & PoC with structured specs
+
+---
+layout: default
+---
+
+# Why BAs own the PoC / MVP slice
+
+**Handoff is not exit** when the ask is still risky:
+
+- Engineering needs **bounded** scope — not a shrunken epic dump
+- Sponsors need a **hypothesis** and **kill criteria**
+- PoC ≠ production — **different success signals**
+
+| Role | BA contribution |
+|------|-----------------|
+| **Product** | Align slice to outcome metrics |
+| **Engineering** | IN/OUT slice, fake/manual steps OK |
+| **Legal / Ops** | Surface constraints before pilots |
+| **You** | Derive slice **from** RULE / OUT / AC IDs |
+
+<div class="mt-3 text-sm opacity-80">
+
+Template: `workshop/templates/mvp-poc-slice-template.md` · Brief: `workshop/exercises/04-mvp-poc-brief.md`
+
+</div>
+
+<!--
+PoC example: validate "self-serve pause without billing disputes" — not build full entitlement engine.
+-->
+
+---
+layout: two-cols
+layoutClass: gap-6
+---
+
+# PoC vs MVP — same spec, different bar
+
+| | **PoC** (learn) | **MVP** (minimum value) |
+|--|-----------------|-------------------------|
+| Goal | Validate assumption | Ship usable value |
+| Users | Internal / friendly pilots | Real users (supported) |
+| Quality | Observable signal | Operable + measurable |
+| Success | Learn / pivot / kill | Retain / convert |
+
+::right::
+
+## From structured spec → 2-week slice
+
+1. Copy **hypothesis** from problem + open questions
+2. Pull **IN/OUT** from scope — shrink aggressively
+3. Attach **RULE-##** that *must* hold in slice
+4. Define **SIG-P** thresholds (PoC vs production columns)
+
+<div class="sdd-tag mt-4">Exercise 4 · 10 min</div>
+
+<!--
+If group says "MVP" but signals are only learning — coach to PoC label.
+-->
+
+---
 layout: center
 class: text-center
 ---
 
 # Break
 
-<div class="sdd-timer text-2xl mt-4">10 minutes</div>
+<div class="sdd-timer text-2xl mt-4">5 minutes</div>
 
 <div class="opacity-70 mt-6 text-sm">
 
@@ -651,19 +780,65 @@ layout: default
 
 <div class="sdd-timer">25 minutes · small groups</div>
 
-### Task
-Take the **subscription pause** vague request (or your own) and rewrite it as:
+### Steps
+1. Read `workshop/exercises/sample-vague-request.md`
+2. Optional: run **ambiguity scan** prompt (brief Step 1)
+3. Fill **three templates** — scope, ≥2 rules, ≥3 open questions each
+4. Star (`★`) where each format first exposed a gap
 
-1. **Plain BA user story** pack (narrative)
-2. **GitHub Spec Kit-style** brief + spec sections
-3. **OpenSpec or BMAD-style** modular / package structure
-
-### Compare
-Which version surfaced **ambiguities**, **missing rules**, **dependencies**, and **stakeholder questions** first?
+**Materials:** `workshop/exercises/01-triple-rewrite-brief.md`
 
 <!--
 Materials: workshop/exercises/01-triple-rewrite-brief.md + three templates.
 Assign roles: writer, challenger, scribe for debrief.
+-->
+
+---
+layout: default
+zoom: 0.88
+---
+
+# Exercise 1 — copy-paste prompts
+
+<div class="grid grid-cols-2 gap-3 text-xs">
+
+<div>
+
+**Ambiguity scan** (paste into AI)
+
+<div class="sdd-prompt mt-1">
+
+List 10 ambiguities (actors, scope, rules, billing, compliance).
+Five unstated assumptions. Five discovery questions.
+Do not invent policy. Label Explicit / Implied / Missing.
+
+</div>
+
+</div>
+
+<div>
+
+**Spec Kit kickoff**
+
+<div class="sdd-prompt mt-1">
+
+Draft: product brief, 2 constitution rows, 3 FRs, 2 BR-## rules, 3 Q-##.
+Cite IDs. Mark Invented if guessed.
+
+</div>
+
+</div>
+
+</div>
+
+<div class="text-sm opacity-80 mt-3">
+
+Full prompts in `01-triple-rewrite-brief.md` · compare which format hides billing rules longest.
+
+</div>
+
+<!--
+Give groups 2 min to copy prompts before silent work time.
 -->
 
 ---
@@ -702,22 +877,46 @@ layout: default
 
 # Exercise 2 — BA refinement template
 
-<div class="sdd-timer">15 minutes · individual or pairs</div>
+<div class="sdd-timer">12 minutes · individual or pairs</div>
 
-### Task
-Customize the **BA-ready template** for your product context:
+### Steps
+1. Copy `workshop/templates/ba-refinement-template.md`
+2. Complete **§10 MVP / PoC** for pause feature (or your domain)
+3. Add **2–3 domain sections** + ID conventions
+4. Write **"good enough"** notes for scope & slice
 
-`workshop/templates/ba-refinement-template.md`
-
-- Add **2–3 domain-specific sections** (e.g., compliance, pricing, regional rules)
-- Define **ID conventions** (RULE-01, Q-01, AC-01)
-- Write **guidance** for when a field is "good enough" for refinement
-
-### Output
-A template your squad can reuse in the next refinement session.
+**Brief:** `workshop/exercises/02-template-exercise-brief.md`
 
 <!--
 Encourage copying to team wiki / Confluence — template is plain Markdown.
+-->
+
+---
+layout: default
+zoom: 0.9
+---
+
+# Exercise 2 — MVP / PoC fields (copy-paste)
+
+<div class="sdd-prompt">
+
+From structured spec below, fill ONLY §10 MVP/PoC:
+- PoC or MVP + 2-sentence why
+- One falsifiable hypothesis
+- 3 SLICE-IN, 2 SLICE-OUT
+- 2 success signals: PoC threshold vs production threshold
+Cite RULE/OUT IDs. No invented policy.
+
+</div>
+
+<div class="text-sm mt-3 opacity-80">
+
+Pair with `mvp-poc-slice-template.md` when the slice needs its own doc.
+
+</div>
+
+<!--
+Walk through §10 on screen for 60s before timer starts.
 -->
 
 ---
@@ -726,25 +925,55 @@ layout: default
 
 # Exercise 3 — AI expansion
 
-<div class="sdd-timer">15 minutes · individual</div>
+<div class="sdd-timer">13 minutes · individual</div>
 
-### Task
-Using your **structured spec** from Exercise 1 or 2:
+### Steps
+1. Copy **guardrail block** + your structured spec
+2. **Prompt A** → AC (mark ✅ ⚠️ ❌)
+3. **Prompt B** → edge cases
+4. **Prompt C** → stakeholder questions
+5. Add **one spec line** to kill worst ❌ invention
 
-1. Run **Prompt A** → acceptance criteria
-2. Run **Prompt B** → edge cases
-3. Run **Prompt C** → clarification questions for stakeholders
-
-Prompts: `workshop/ai-prompts.md`
-
-### Reflect
-- What did AI produce that was **genuinely useful**?
-- What did it ** invent** because the spec was silent?
-- What **one line** would you add to the spec to prevent that invention?
+`workshop/ai-prompts.md` · `workshop/exercises/03-ai-expansion-brief.md`
 
 <!--
 Require participants to paste structured spec into prompt — not the vague paragraph alone.
 Compare outputs side by side if time allows.
+-->
+
+---
+layout: two-cols
+layoutClass: gap-4
+zoom: 0.88
+---
+
+# Exercise 3 — guardrail (copy first)
+
+<div class="sdd-prompt text-xs">
+
+Use ONLY the structured spec below.
+Cite RULE/OUT/Q IDs.
+Missing info → questions, not invented policy.
+Label: Grounded / Inferred / Invented.
+
+STRUCTURED SPEC:
+[paste]
+
+</div>
+
+::right::
+
+### Prompt order
+| # | Output |
+|---|--------|
+| A | Acceptance criteria |
+| B | Edge cases (8–15) |
+| C | Stakeholder questions |
+
+Optional: run **vague email only** with A — count ❌ rows vs structured run.
+
+<!--
+60s demo: paste guardrail in Cursor/ChatGPT before timer.
 -->
 
 ---
@@ -785,13 +1014,69 @@ Discuss responsible use: AI accelerates elaboration; BA owns decisions.
 layout: default
 ---
 
+# Exercise 4 — MVP / PoC slice
+
+<div class="sdd-timer">10 minutes · individual or pairs</div>
+
+### Task
+From your structured spec, define a **2-week slice**:
+
+`workshop/templates/mvp-poc-slice-template.md`
+
+1. Hypothesis + PoC **or** MVP choice
+2. Smallest testable **IN/OUT**
+3. Success signals — **PoC vs production** columns
+4. Link **2+ parent spec IDs**
+
+**Brief:** `workshop/exercises/04-mvp-poc-brief.md` (copy-paste prompts E & F)
+
+<!--
+Debrief: one OUT item Sales will challenge; one signal that's only measurable at production scale.
+-->
+
+---
+layout: default
+zoom: 0.88
+---
+
+# Exercise 4 — copy-paste checklist
+
+<div class="sdd-prompt">
+
+2-week PoC/MVP slice from spec only:
+1. Falsifiable H-01
+2. 3 IN-SLICE, 3 OUT-SLICE (reasons)
+3. PoC vs MVP + why (2 sentences)
+4. SIG-P-01/02: PoC threshold vs production threshold
+5. Three Q-P-## kickoff blockers
+Label Grounded/Inferred/Invented. Cite parent IDs.
+
+</div>
+
+<div class="grid grid-cols-3 gap-2 text-xs mt-3">
+
+<div class="sdd-card">☐ Slice smaller than full feature</div>
+<div class="sdd-card">☐ Hypothesis falsifiable</div>
+<div class="sdd-card">☐ Production promises explicit</div>
+
+</div>
+
+<!--
+Prompt E in ai-prompts.md matches this block verbatim for wiki reuse.
+-->
+
+---
+layout: default
+---
+
 # Key takeaways
 
 1. **Structure exposes ambiguity** earlier than polished prose.
 2. **SDD is a BA skill** — traceability and testability, not dev documentation.
 3. **Spec Kit · OpenSpec · BMAD** differ in packaging, not in core artifacts.
 4. **Match structure to phase** — discovery vs handoff vs GitHub-centric delivery.
-5. **AI amplifies spec quality** — good or bad.
+5. **AI amplifies spec quality** — guardrails + spec IDs, not vague asks.
+6. **BAs shape PoC/MVP slices** — hypothesis, OUT, and signals tied to parent spec.
 
 <div class="sdd-timer mt-6">You now have templates, exercises, and prompts to reuse.</div>
 
@@ -811,9 +1096,10 @@ layoutClass: gap-6
 | `slides.md` | This deck |
 | `workshop/README.md` | Facilitator guide & timing |
 | `workshop/exercises/` | Briefs + sample request + templates |
-| `workshop/templates/` | BA refinement template |
+| `workshop/templates/` | BA refinement + MVP/PoC slice |
 | `workshop/examples/` | Worked triple-rewrite example |
-| `workshop/ai-prompts.md` | Exercise 3 prompts |
+| `workshop/ai-prompts.md` | Exercises 3–4 prompts |
+| `workshop/exercises/04-*` | PoC slice brief |
 
 ::right::
 

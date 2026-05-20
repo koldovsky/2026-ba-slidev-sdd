@@ -9,14 +9,47 @@ Practice **grounded** AI elaboration: acceptance criteria, edge cases, and stake
 
 ## Steps
 
-1. Copy your best **structured spec** (one format is enough).
-2. Open `../ai-prompts.md` and run **Prompt A**, then **B**, then **C**.
-3. For each output, mark:
-   - ✅ **Grounded** — directly supported by your spec
-   - ⚠️ **Inferred** — reasonable but not in spec
-   - ❌ **Invented** — policy you did not authorize
-4. Add **one line** to your spec to eliminate the worst invention.
-5. Optional: re-run Prompt B and compare.
+| Min | Step | Action |
+|-----|------|--------|
+| 0–2 | Copy spec | Paste structured spec into a new doc |
+| 2–6 | Prompt A | Acceptance criteria — mark ✅ ⚠️ ❌ |
+| 6–10 | Prompt B | Edge cases |
+| 10–13 | Prompt C | Stakeholder questions |
+| 13–15 | Fix spec | Add one line to close worst ❌ invention |
+
+---
+
+## Copy-paste — Guardrail (prepend to every prompt)
+
+From `../ai-prompts.md` — copy this block first:
+
+```text
+You are assisting a Business Analyst. Use ONLY the structured specification below.
+- Cite IDs (RULE-##, OUT-##, Q-##, etc.) when referencing requirements.
+- If information is missing, list clarification questions — do NOT invent business policy, legal rules, or numeric limits.
+- Label each output item as Grounded, Inferred, or Invented.
+- Prefer tables and bullet lists over prose.
+
+STRUCTURED SPEC:
+[paste your spec here]
+```
+
+Then append **Prompt A**, **B**, or **C** from `../ai-prompts.md`.
+
+---
+
+## Copy-paste — Quick compare (optional, 2 min)
+
+Run the vague email alone through Prompt A, then the structured spec. Note count of **Invented** rows in each run.
+
+```text
+[Guardrail block]
+
+VAGUE REQUEST ONLY (no structure):
+[paste sample-vague-request.md body]
+```
+
+---
 
 ## Discussion prompts
 
@@ -27,3 +60,5 @@ Practice **grounded** AI elaboration: acceptance criteria, edge cases, and stake
 ## Responsible use
 
 You own decisions. AI proposes; BAs and stakeholders dispose.
+
+Optional: **Prompt E** (PoC slice) in `../ai-prompts.md` pairs with Exercise 4.
