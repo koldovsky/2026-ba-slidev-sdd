@@ -4,10 +4,24 @@
   --sdd-muted: #64748b;
   --sdd-surface: #f8fafc;
   --sdd-border: #e2e8f0;
+  --sdd-ink: #0f172a;
+  --sdd-ink-soft: #334155;
+}
+
+/* Belt-and-suspenders: the deck declares `colorSchema: light` in headmatter,
+   but if a viewer toggles dark mode anyway we still want white-surface cards
+   to keep dark text instead of inheriting white-on-white. */
+html,
+html.dark {
+  color-scheme: light;
+  background-color: white;
+  color: var(--sdd-ink);
 }
 
 .slidev-layout {
   font-feature-settings: "kern" 1, "liga" 1;
+  color: var(--sdd-ink);
+  background-color: white;
 }
 
 html:not(.print) .slidev-layout {
@@ -17,6 +31,40 @@ html:not(.print) .slidev-layout {
 
 h1, h2, h3 {
   letter-spacing: -0.02em;
+  color: var(--sdd-ink);
+}
+
+h1 { color: var(--sdd-primary); }
+
+a { color: var(--sdd-primary); }
+
+table { color: var(--sdd-ink); }
+thead { color: var(--sdd-primary); }
+
+/* Cover layout: render its own background image plus a dim overlay so the
+   title stays readable on top of any photograph or generated artwork. */
+.slidev-layout.cover {
+  color: white;
+  position: relative;
+}
+.slidev-layout.cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.72), rgba(30, 95, 116, 0.55));
+  pointer-events: none;
+  z-index: 0;
+}
+.slidev-layout.cover > * {
+  position: relative;
+  z-index: 1;
+}
+.slidev-layout.cover h1,
+.slidev-layout.cover h2,
+.slidev-layout.cover p,
+.slidev-layout.cover strong,
+.slidev-layout.cover em {
+  color: white;
 }
 
 .sdd-tag {
@@ -27,6 +75,14 @@ h1, h2, h3 {
   font-weight: 600;
   background: color-mix(in srgb, var(--sdd-primary) 12%, white);
   color: var(--sdd-primary);
+  border: 1px solid color-mix(in srgb, var(--sdd-primary) 25%, white);
+}
+
+.slidev-layout.cover .sdd-tag {
+  background: rgba(255, 255, 255, 0.18);
+  color: white;
+  border-color: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(2px);
 }
 
 .sdd-card {
@@ -34,6 +90,36 @@ h1, h2, h3 {
   border-radius: 0.75rem;
   padding: 1rem 1.15rem;
   background: white;
+  color: var(--sdd-ink);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.sdd-card :is(p, li, ul, ol, strong, em, span, code, h3, h4) {
+  color: var(--sdd-ink);
+}
+
+.sdd-card h3,
+.sdd-card h4 {
+  color: var(--sdd-primary);
+  margin-top: 0;
+}
+
+.sdd-card code {
+  background: var(--sdd-surface);
+  padding: 0 0.25rem;
+  border-radius: 0.25rem;
+  font-size: 0.85em;
+  color: var(--sdd-ink);
+}
+
+.sdd-card.is-warning {
+  border-color: #fecaca;
+  background: #fff7f7;
+}
+
+.sdd-card.is-warning h3,
+.sdd-card.is-warning h4 {
+  color: #b91c1c;
 }
 
 .sdd-grid-3 {
@@ -52,32 +138,83 @@ h1, h2, h3 {
   color: #92400e;
   font-weight: 700;
   font-size: 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--sdd-accent) 35%, white);
 }
 
 .slidev-layout.cover h1 {
-  font-size: 2.4rem;
+  font-size: 2.6rem;
   line-height: 1.15;
 }
 
 .slidev-layout.cover p {
-  opacity: 0.92;
+  opacity: 0.95;
 }
 
+/* Soft callout for in-body notes that should pop against the page. */
+.sdd-note {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--sdd-surface);
+  border: 1px solid var(--sdd-border);
+  color: var(--sdd-ink);
+  font-size: 0.9rem;
+}
+
+/* Copy-paste prompt blocks. Kept as a dark "terminal" surface because BAs
+   recognize the styling as "this is meant to be copied". Markdown fenced
+   `text` and `md` blocks inherit the same look so authors can choose
+   either authoring style. */
 .sdd-prompt {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.62rem;
-  line-height: 1.35;
+  font-size: 0.78rem;
+  line-height: 1.5;
   text-align: left;
-  padding: 0.65rem 0.75rem;
+  padding: 0.8rem 1rem;
   border-radius: 0.5rem;
   background: #0f172a;
   color: #e2e8f0;
-  max-height: 11rem;
+  max-height: 14rem;
   overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.sdd-prompt strong,
+.sdd-prompt code {
+  color: #fcd34d;
 }
 
 html.print .sdd-prompt {
-  font-size: 0.55rem;
+  font-size: 0.62rem;
   max-height: none;
   overflow: visible;
+}
+
+/* Slidev's runtime injects a small copy button on shiki code blocks.
+   Make sure it stays visible whether the underlying block is light or dark. */
+.slidev-layout .slidev-code-copy {
+  opacity: 0.65;
+}
+.slidev-layout .slidev-code-copy:hover {
+  opacity: 1;
+}
+
+/* Wrap long lines inside `text` fenced blocks — these are copy-paste
+   prompts where a horizontal scroll bar hurts readability on a projector. */
+.slidev-layout .language-text pre,
+.slidev-layout .language-text code,
+.slidev-layout .language-md pre,
+.slidev-layout .language-md code,
+.slidev-layout .language-markdown pre,
+.slidev-layout .language-markdown code {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Ensure shiki-rendered code blocks are large enough to read on a projector. */
+.slidev-layout div[class*="language-"] pre.shiki,
+.slidev-layout div[class*="language-"] code {
+  font-size: 0.78rem;
+  line-height: 1.55;
 }

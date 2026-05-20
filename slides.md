@@ -7,8 +7,12 @@ info: |
   ## Structured Specification Design for BAs
   Working with SDD frameworks — 2-hour practical workshop.
   Materials: workshop/ folder in repo.
+layout: cover
+background: ./assets/sdd-cover.png
+colorSchema: light
 transition: slide-left
 mdc: true
+selectable: true
 fonts:
   sans: Inter
   serif: 'Source Serif 4'
@@ -20,14 +24,19 @@ drawings:
 exportFilename: sdd-ba-workshop
 ---
 
-# Structured Specification Design for BAs
+# Structured Specification Design<br/>for Business Analysts
 
 Working with SDD frameworks — a practical 2-hour workshop
 
-<div class="pt-4 opacity-90">
+<div class="pt-6">
 <span class="sdd-tag">Spec-driven decomposition</span>
 <span class="sdd-tag ml-2">Traceability</span>
 <span class="sdd-tag ml-2">AI-ready requirements</span>
+</div>
+
+<div class="absolute bottom-8 left-12 right-12 flex justify-between text-sm opacity-80">
+<span>BA Workshop · 2 hours · hands-on</span>
+<span>Spec Kit · OpenSpec · BMAD</span>
 </div>
 
 <!--
@@ -62,12 +71,12 @@ layoutClass: gap-8
 
 | Block | Time | Focus |
 |-------|------|-------|
-| Why SDD for BAs | 20 min | Concepts + failure modes |
-| Framework comparison | 20 min | Spec Kit · OpenSpec · BMAD |
-| Structured artifacts | 15 min | Eight artifacts + example |
+| Why SDD for BAs | 15 min | Concepts + failure modes |
+| Framework comparison | 18 min | Spec Kit · OpenSpec · BMAD |
+| Structured artifacts | 12 min | Eight artifacts + example |
 | MVP & PoC with specs | 5 min | BA beyond handoff |
 | **Exercise 1** | 25 min | Triple rewrite + prompts |
-| Break | 5 min | |
+| Break | 5 min | Stretch · skim sample |
 | **Exercise 2** | 12 min | BA template + MVP fields |
 | **Exercise 3** | 13 min | AI expansion |
 | **Exercise 4** | 10 min | PoC / MVP slice |
@@ -78,12 +87,13 @@ layoutClass: gap-8
 ## You'll leave with
 
 - A **comparison lens** for three SDD frameworks
-- A **BA-ready refinement template**
+- A **BA-ready refinement template** (Markdown, copy into wiki)
 - **Facilitator + participant** exercise packs
 - **AI prompts** for AC, edge cases, PoC slices
-- **MVP/PoC slice template** for time-boxed validation
+- **MVP / PoC slice template** for time-boxed validation
+- **Anti-patterns checklist** to keep specs honest
 
-<div class="sdd-timer mt-6">Total: 120 min</div>
+<div class="sdd-timer mt-6">Total: 120 min · pad ±5 min</div>
 
 <!--
 Point people to workshop/ folder on their machines or shared drive.
@@ -192,7 +202,7 @@ layout: default
 - Designing specs so they can be **traced** from ask → design → delivery → test
 - Enabling **AI-assisted elaboration** without losing human judgment
 
-<div class="mt-6 p-4 rounded-lg bg-slate-50 border border-slate-200 text-sm">
+<div class="sdd-note">
 
 Not "write for developers only" — **write for decision quality** across product, design, engineering, and operations.
 
@@ -345,18 +355,25 @@ layout: section
 
 ---
 layout: default
+zoom: 0.85
 ---
 
 # Comparison at a glance
 
 | Dimension | GitHub Spec Kit | OpenSpec | BMAD |
 |-----------|-----------------|----------|------|
-| **Primary intent** | Idea → implementation-ready spec in GitHub flow | Transparent modular specs across analysis/design/delivery | Vague ask → testable requirement packages |
+| **Primary intent** | Idea → implementation-ready spec in GitHub flow | Transparent modular specs across analysis / design / delivery | Vague ask → testable requirement packages |
 | **Business intent** | Product brief + constitution | Capability / requirement modules | Mission + success criteria |
 | **Rules / scope** | Spec sections + constraints | Scoped modules with explicit boundaries | Business rules + in/out scope blocks |
 | **Traceability** | Git-native, PR-linked evolution | Versioned modules, cross-refs | Package IDs linking rules → AC |
-| **AI elaboration** | Strong in repo workflow | Strong for incremental module expansion | Strong for decomposition prompts |
+| **AI elaboration** | `/specify`, `/plan`, `/tasks` in repo | Incremental module expansion | Agent-style decomposition prompts |
 | **Best BA moment** | Pre-build alignment in eng-led teams | Cross-phase living documentation | Early shaping of fuzzy asks |
+
+<div class="text-xs opacity-75 mt-2">
+
+Same artifacts (problem, scope, rules, AC), different packaging conventions — pick by team workflow, not loyalty.
+
+</div>
 
 <!--
 Emphasize: same business problem, different packaging conventions.
@@ -461,8 +478,8 @@ layout: default
 
 # Choosing a structure — quick guide
 
-```mermaid
-flowchart TD
+```mermaid {scale: 0.6}
+flowchart LR
   Q1{Handoff primarily<br/>via GitHub PRs?}
   Q1 -->|Yes| SK[Consider Spec Kit shape]
   Q1 -->|No| Q2
@@ -478,6 +495,7 @@ You can **blend** — the workshop teaches **comparison**, not loyalty.
 
 <!--
 Teams often adopt a house template inspired by one or more frameworks.
+The decision tree is a starting heuristic, not a verdict.
 -->
 
 ---
@@ -639,39 +657,39 @@ layout: default
 
 <div class="grid grid-cols-2 gap-4 text-sm">
 
-<div class="sdd-card border-red-200">
+<div class="sdd-card is-warning">
 
 ### Over-specifying too early
-Pseudo-design, fake certainty, frozen discovery.
+Pseudo-design, fake certainty, frozen discovery before the team has touched the problem.
 
-**Antidote:** label assumptions & open questions; time-box spikes.
+**Antidote:** label assumptions and open questions; time-box spikes; resist filling every field on day one.
 
 </div>
 
-<div class="sdd-card border-red-200">
+<div class="sdd-card is-warning">
 
 ### Pseudo-architecture
-BA spec dictating tech stack unprompted.
+BA spec dictating tech stack, database choice, or service boundaries unprompted.
 
-**Antidote:** constraints yes, implementation choices later.
+**Antidote:** capture constraints (compliance, SLAs, data residency); leave implementation choices to engineering.
 
 </div>
 
-<div class="sdd-card border-red-200">
+<div class="sdd-card is-warning">
 
 ### Losing stakeholder readability
-IDs and modules without plain-language summaries.
+Wall of IDs and modules with no plain-language summary up top.
 
-**Antidote:** every module starts with **why** in business language.
+**Antidote:** every module opens with one **why** sentence in business language before any IDs appear.
 
 </div>
 
-<div class="sdd-card border-red-200">
+<div class="sdd-card is-warning">
 
 ### Spec theater
-Templates filled with boilerplate nobody validates.
+Templates filled with boilerplate that nobody validates or revisits.
 
-**Antidote:** acceptance signals stakeholders can demo or observe.
+**Antidote:** acceptance signals stakeholders can demo, observe, or query — not just "feature shipped".
 
 </div>
 
@@ -795,50 +813,56 @@ Assign roles: writer, challenger, scribe for debrief.
 
 ---
 layout: default
-zoom: 0.88
+zoom: 0.9
 ---
 
 # Exercise 1 — copy-paste prompts
 
-<div class="grid grid-cols-2 gap-3 text-xs">
+<div class="grid grid-cols-2 gap-3 text-sm">
 
 <div>
 
-**Ambiguity scan** (paste into AI)
+**Ambiguity scan** — paste with the vague email below
 
-<div class="sdd-prompt mt-1">
+```text
+List 10 ambiguities in the request below (actors, scope, rules,
+billing, compliance). Add 5 unstated assumptions and 5 discovery
+questions. Do not invent policy. Label each item: Explicit /
+Implied / Missing. Output as three numbered lists.
 
-List 10 ambiguities (actors, scope, rules, billing, compliance).
-Five unstated assumptions. Five discovery questions.
-Do not invent policy. Label Explicit / Implied / Missing.
-
-</div>
+REQUEST:
+[paste vague email here]
+```
 
 </div>
 
 <div>
 
-**Spec Kit kickoff**
+**Spec Kit kickoff** — turn the vague ask into a draft brief
 
-<div class="sdd-prompt mt-1">
+```text
+Using the request below, draft: product brief (3 lines),
+2 constitution rows, 3 functional requirements, 2 BR-## business
+rules, 3 Q-## open questions. Cite IDs. Mark any value you had to
+guess as Invented. Do not invent regulatory or billing policy.
 
-Draft: product brief, 2 constitution rows, 3 FRs, 2 BR-## rules, 3 Q-##.
-Cite IDs. Mark Invented if guessed.
+REQUEST:
+[paste vague email here]
+```
 
 </div>
 
 </div>
 
-</div>
+<div class="text-xs opacity-80 mt-2">
 
-<div class="text-sm opacity-80 mt-3">
-
-Full prompts in `01-triple-rewrite-brief.md` · compare which format hides billing rules longest.
+Full prompts in <code>workshop/exercises/01-triple-rewrite-brief.md</code> · compare which format hides billing rules longest.
 
 </div>
 
 <!--
-Give groups 2 min to copy prompts before silent work time.
+Give groups 2 min to copy prompts before silent work time. Slidev adds a
+copy button on hover over the code block — show that on screen.
 -->
 
 ---
@@ -893,30 +917,32 @@ Encourage copying to team wiki / Confluence — template is plain Markdown.
 
 ---
 layout: default
-zoom: 0.9
+zoom: 0.92
 ---
 
 # Exercise 2 — MVP / PoC fields (copy-paste)
 
-<div class="sdd-prompt">
+```text
+Using the structured spec below, fill ONLY section 10 (MVP / PoC):
+- PoC or MVP choice + 2-sentence why
+- One falsifiable hypothesis (H-01)
+- 3 SLICE-IN items, 2 SLICE-OUT items (reason for each)
+- 2 success signals: PoC threshold | production threshold
+Cite parent RULE-## / OUT-## IDs. Do not invent policy.
 
-From structured spec below, fill ONLY §10 MVP/PoC:
-- PoC or MVP + 2-sentence why
-- One falsifiable hypothesis
-- 3 SLICE-IN, 2 SLICE-OUT
-- 2 success signals: PoC threshold vs production threshold
-Cite RULE/OUT IDs. No invented policy.
+STRUCTURED SPEC:
+[paste your filled ba-refinement-template here]
+```
 
-</div>
+<div class="sdd-note mt-3">
 
-<div class="text-sm mt-3 opacity-80">
-
-Pair with `mvp-poc-slice-template.md` when the slice needs its own doc.
+Pair with <code>workshop/templates/mvp-poc-slice-template.md</code> when the slice needs its own doc.
 
 </div>
 
 <!--
-Walk through §10 on screen for 60s before timer starts.
+Walk through §10 on screen for 60s before timer starts. Show participants
+the copy button on the code block.
 -->
 
 ---
@@ -943,37 +969,43 @@ Compare outputs side by side if time allows.
 
 ---
 layout: two-cols
-layoutClass: gap-4
-zoom: 0.88
+layoutClass: gap-6
+zoom: 0.9
 ---
 
 # Exercise 3 — guardrail (copy first)
 
-<div class="sdd-prompt text-xs">
+Paste this once, then run Prompts A → B → C below it.
 
-Use ONLY the structured spec below.
-Cite RULE/OUT/Q IDs.
-Missing info → questions, not invented policy.
-Label: Grounded / Inferred / Invented.
+```text
+You will only use the STRUCTURED SPEC below. Cite RULE-## /
+OUT-## / Q-## IDs in every answer. If information is missing,
+list questions — do not invent policy, regulations, or billing
+behavior. Label every output line: Grounded / Inferred / Invented.
 
 STRUCTURED SPEC:
-[paste]
-
-</div>
+[paste your spec]
+```
 
 ::right::
 
 ### Prompt order
-| # | Output |
-|---|--------|
-| A | Acceptance criteria |
-| B | Edge cases (8–15) |
-| C | Stakeholder questions |
 
-Optional: run **vague email only** with A — count ❌ rows vs structured run.
+| # | Output | Time |
+|---|--------|------|
+| A | Acceptance criteria | 3 min |
+| B | Edge cases (8–15) | 4 min |
+| C | Stakeholder questions | 3 min |
+
+<div class="sdd-note mt-4">
+
+Optional comparison: run Prompt A against the **vague email only** — count <strong>Invented</strong> rows vs the structured run.
+
+</div>
 
 <!--
-60s demo: paste guardrail in Cursor/ChatGPT before timer.
+60s demo: paste guardrail in Cursor/ChatGPT/Claude before timer.
+Encourage at least one ❌ → spec line fix before the timer ends.
 -->
 
 ---
@@ -1036,33 +1068,36 @@ Debrief: one OUT item Sales will challenge; one signal that's only measurable at
 
 ---
 layout: default
-zoom: 0.88
+zoom: 0.9
 ---
 
 # Exercise 4 — copy-paste checklist
 
-<div class="sdd-prompt">
-
-2-week PoC/MVP slice from spec only:
-1. Falsifiable H-01
-2. 3 IN-SLICE, 3 OUT-SLICE (reasons)
-3. PoC vs MVP + why (2 sentences)
-4. SIG-P-01/02: PoC threshold vs production threshold
+```text
+Define a 2-week PoC or MVP slice from the structured spec below:
+1. One falsifiable hypothesis (H-01)
+2. 3 IN-SLICE items, 3 OUT-SLICE items (one-line reason each)
+3. PoC vs MVP label + 2-sentence why
+4. SIG-P-01 and SIG-P-02: PoC threshold | production threshold
 5. Three Q-P-## kickoff blockers
-Label Grounded/Inferred/Invented. Cite parent IDs.
+Label every line: Grounded / Inferred / Invented. Cite parent
+RULE-## / OUT-## IDs. No invented policy.
 
-</div>
+STRUCTURED SPEC:
+[paste your spec]
+```
 
-<div class="grid grid-cols-3 gap-2 text-xs mt-3">
+<div class="grid grid-cols-3 gap-2 text-sm mt-3">
 
 <div class="sdd-card">☐ Slice smaller than full feature</div>
-<div class="sdd-card">☐ Hypothesis falsifiable</div>
+<div class="sdd-card">☐ Hypothesis falsifiable in 2 weeks</div>
 <div class="sdd-card">☐ Production promises explicit</div>
 
 </div>
 
 <!--
-Prompt E in ai-prompts.md matches this block verbatim for wiki reuse.
+Prompt E in workshop/ai-prompts.md matches this block verbatim so
+participants can paste it into a wiki later without re-typing.
 -->
 
 ---
@@ -1123,7 +1158,7 @@ Thank sponsors / host. Share contact or repo link for materials.
 
 ---
 layout: cover
-background: https://cover.sli.dev
+background: ./assets/sdd-cover.png
 class: text-center
 ---
 
@@ -1131,10 +1166,16 @@ class: text-center
 
 Questions · feedback · fork the templates
 
-<div class="text-lg opacity-80 mt-4">
+<div class="text-lg opacity-90 mt-4 max-w-2xl mx-auto">
 
 **Structured specs make better decisions — not just better documents.**
 
+</div>
+
+<div class="mt-8 flex justify-center gap-2 flex-wrap">
+<span class="sdd-tag">workshop/templates/</span>
+<span class="sdd-tag">workshop/ai-prompts.md</span>
+<span class="sdd-tag">workshop/exercises/</span>
 </div>
 
 <!--
